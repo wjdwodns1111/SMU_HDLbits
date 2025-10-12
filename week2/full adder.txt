@@ -1,0 +1,39 @@
+module halfadder( 
+    a,
+    b,
+    cout,
+    sum
+);
+input a;
+input b;
+output cout;
+output sum;
+
+assign sum = (a^b);
+assign cout = (a&b);
+   
+
+endmodule
+module top_module( 
+    a,
+    b,
+    cin,
+    cout,
+    sum
+);
+input a;
+input b;
+input cin;
+output cout;
+output sum;
+    
+wire sum1;
+wire cout1;
+wire cout2;
+
+halfadder ha1 (.a(a), .b(sum1), .sum(sum), .cout(cout1));
+halfadder ha2 (.a(b), .b(cin), .sum(sum1), .cout(cout2));
+
+
+assign cout = (cout1|cout2);
+endmodule

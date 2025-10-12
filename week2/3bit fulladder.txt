@@ -1,0 +1,57 @@
+module halfadder( 
+    a,
+    b,
+    cout,
+    sum
+);
+input a;
+input b;
+output cout;
+output sum;
+
+assign sum = (a^b);
+assign cout = (a&b);
+   
+
+endmodule
+module fulladder( 
+    a,
+    b,
+    cin,
+    cout,
+    sum
+);
+input a;
+input b;
+input cin;
+output cout;
+output sum;
+    
+wire sum1;
+wire cout1;
+wire cout2;
+
+halfadder ha1 (.a(a), .b(sum1), .sum(sum), .cout(cout1));
+halfadder ha2 (.a(b), .b(cin), .sum(sum1), .cout(cout2));
+
+
+assign cout = (cout1|cout2);
+endmodule
+module top_module( 
+	a,
+    b,
+    cin,
+    cout,
+    sum );
+  
+input [2:0]a;
+input [2:0]b;
+input cin;
+output [2:0] cout;
+output [2:0] sum;
+
+fulladder f1 (.a(a[0]), .b(b[0]), .cin(cin), .cout(cout[0]), .sum(sum[0]));
+fulladder f2 (.a(a[1]), .b(b[1]), .cin(cout[0]), .cout(cout[1]), .sum(sum[1]));
+fulladder f3 (.a(a[2]), .b(b[2]), .cin(cout[1]), .cout(cout[2]), .sum(sum[2]));
+
+endmodule
